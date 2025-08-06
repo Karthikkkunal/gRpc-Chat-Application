@@ -1,0 +1,17 @@
+syntax = "proto3";
+
+package chat;
+
+service ChatService {
+  rpc SendMessage (Message) returns (Response);
+  rpc ChatStream (stream Message) returns (stream Message);
+}
+
+message Message {
+  string username = 1;
+  string text = 2;
+}
+
+message Response {
+  string status = 1;
+}
